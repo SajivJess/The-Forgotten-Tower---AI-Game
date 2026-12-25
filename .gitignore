@@ -1,0 +1,44 @@
+# Dependencies & Environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+google-services.json
+login.txt
+chat.json
+*api_keys*.txt
+Gemini API Keys.txt
+violation_backup/
+
+# Build & Temporary Artifacts
+.next/
+dist/
+build/
+coverage/
+temp_command.mjs
+
+# Large Binaries & Assets
+*.pth
+*.pt
+*.onnx
+*.gguf
+*.zip
+*.exe
+*.mp4
+
+# Logs, IDE & OS
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

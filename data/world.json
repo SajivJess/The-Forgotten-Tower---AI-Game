@@ -1,0 +1,198 @@
+{
+  "title": "The Forgotten Tower",
+  "author": "AI Game Master",
+  "version": "1.0",
+  "startRoom": "forest_entrance",
+  
+  "rooms": {
+    "forest_entrance": {
+      "name": "Forest Entrance",
+      "description": "You stand at the edge of a dark forest. Ancient trees loom overhead, their branches forming a natural archway. To the NORTH, a narrow path winds deeper into the woods. To the EAST, you can see the crumbling walls of an old tower through the mist.",
+      "briefDesc": "The forest entrance. Paths lead NORTH and EAST.",
+      "exits": {
+        "north": "dark_path",
+        "east": "tower_exterior"
+      },
+      "items": ["stick"],
+      "npcs": []
+    },
+    
+    "dark_path": {
+      "name": "Dark Forest Path",
+      "description": "The path narrows as you venture deeper into the forest. Twisted roots cross your way, and strange sounds echo from the darkness. You notice something glinting near a fallen log. The path continues NORTH to a clearing, or you can return SOUTH.",
+      "briefDesc": "A dark forest path. NORTH to clearing, SOUTH to entrance.",
+      "exits": {
+        "north": "clearing",
+        "south": "forest_entrance"
+      },
+      "items": ["rusty_key"],
+      "npcs": []
+    },
+    
+    "clearing": {
+      "name": "Forest Clearing",
+      "description": "You emerge into a moonlit clearing. In the center stands an ancient stone pedestal with strange runes carved into its surface. An old hermit sits nearby, tending a small fire. Paths lead SOUTH back into the forest and WEST toward distant ruins.",
+      "briefDesc": "A moonlit clearing with a stone pedestal. SOUTH to path, WEST to ruins.",
+      "exits": {
+        "south": "dark_path",
+        "west": "ruins"
+      },
+      "items": [],
+      "npcs": ["hermit"]
+    },
+    
+    "ruins": {
+      "name": "Ancient Ruins",
+      "description": "Crumbling stone walls surround you, remnants of a civilization long forgotten. Vines have reclaimed most of the structure. Among the rubble, you spot a weathered chest. The clearing lies to the EAST.",
+      "briefDesc": "Ancient ruins with a chest. EAST to clearing.",
+      "exits": {
+        "east": "clearing"
+      },
+      "items": ["silver_amulet"],
+      "npcs": []
+    },
+    
+    "tower_exterior": {
+      "name": "Tower Exterior",
+      "description": "The tower looms before you, its stone surface covered in moss and age. A heavy wooden door bars the entrance, secured with an ancient lock. Strange symbols are carved above the doorway. The forest entrance is to the WEST.",
+      "briefDesc": "Outside the tower. WEST to forest, NORTH through door.",
+      "exits": {
+        "west": "forest_entrance",
+        "north": "tower_entrance"
+      },
+      "items": [],
+      "npcs": []
+    },
+    
+    "tower_entrance": {
+      "name": "Tower Entrance Hall",
+      "description": "You step into a vast entrance hall. Dust motes dance in shafts of light from high windows. A grand staircase spirals UP into darkness. Ancient tapestries hang on the walls, depicting scenes of magic and mystery. The exit is to the SOUTH.",
+      "briefDesc": "Tower entrance hall. UP the stairs, SOUTH to exit.",
+      "exits": {
+        "south": "tower_exterior",
+        "up": "tower_library"
+      },
+      "items": ["torch"],
+      "npcs": [],
+      "locked": true,
+      "unlockItem": "rusty_key",
+      "lockedMessage": "The heavy door is locked. You need a key to enter."
+    },
+    
+    "tower_library": {
+      "name": "Tower Library",
+      "description": "Shelves upon shelves of ancient books line the walls of this circular room. A large desk sits in the center, covered with scrolls and mysterious artifacts. Moonlight streams through a tall window. Stairs lead DOWN, and a narrow passage leads EAST.",
+      "briefDesc": "The tower library. DOWN the stairs, EAST to passage.",
+      "exits": {
+        "down": "tower_entrance",
+        "east": "secret_chamber"
+      },
+      "items": ["ancient_book"],
+      "npcs": []
+    },
+    
+    "secret_chamber": {
+      "name": "Secret Chamber",
+      "description": "You've discovered a hidden chamber! Magical energy crackles in the air. In the center of the room floats a glowing crystal, pulsing with otherworldly light. This is clearly the source of the tower's power. A passage leads WEST back to the library.",
+      "briefDesc": "The secret chamber with the crystal. WEST to library.",
+      "exits": {
+        "west": "tower_library"
+      },
+      "items": ["magic_crystal"],
+      "npcs": [],
+      "locked": true,
+      "unlockItem": "silver_amulet",
+      "lockedMessage": "A magical barrier blocks your way. You sense it requires a powerful artifact to pass."
+    }
+  },
+  
+  "items": {
+    "stick": {
+      "name": "wooden stick",
+      "description": "A sturdy wooden stick, weathered by time. It could be useful as a tool or weapon.",
+      "location": "forest_entrance",
+      "fixed": false,
+      "usable": false,
+      "hidden": false
+    },
+    
+    "rusty_key": {
+      "name": "rusty key",
+      "description": "An old iron key, covered in rust but still functional. It looks like it might fit an ancient lock.",
+      "location": "dark_path",
+      "fixed": false,
+      "usable": true,
+      "hidden": false,
+      "useLogic": {
+        "requiresRoom": "tower_exterior",
+        "unlockRoom": "tower_entrance",
+        "successMessage": "You insert the rusty key into the lock. With a loud CLICK, the door swings open!",
+        "wrongRoomMessage": "There's nothing here to unlock with this key."
+      }
+    },
+    
+    "silver_amulet": {
+      "name": "silver amulet",
+      "description": "A beautiful silver amulet engraved with mystical symbols. It radiates a faint magical aura.",
+      "location": "ruins",
+      "fixed": false,
+      "usable": true,
+      "hidden": false,
+      "useLogic": {
+        "requiresRoom": "tower_library",
+        "unlockRoom": "secret_chamber",
+        "successMessage": "The amulet glows brightly! The magical barrier dissolves, revealing a hidden passage to the EAST.",
+        "wrongRoomMessage": "The amulet glows faintly but nothing happens."
+      }
+    },
+    
+    "torch": {
+      "name": "torch",
+      "description": "A wooden torch wrapped in oil-soaked cloth. It's not lit, but could provide light if needed.",
+      "location": "tower_entrance",
+      "fixed": false,
+      "usable": true,
+      "hidden": false
+    },
+    
+    "ancient_book": {
+      "name": "ancient book",
+      "description": "A leather-bound tome filled with arcane knowledge. The pages describe the history of the tower and its magical crystal. According to the text, the crystal grants immense power to whoever possesses it.",
+      "location": "tower_library",
+      "fixed": false,
+      "usable": false,
+      "hidden": false
+    },
+    
+    "magic_crystal": {
+      "name": "magic crystal",
+      "description": "A magnificent crystal pulsing with magical energy. You can feel its power coursing through you. This is the legendary Crystal of Eternity!",
+      "location": "secret_chamber",
+      "fixed": false,
+      "usable": false,
+      "hidden": false
+    }
+  },
+  
+  "npcs": {
+    "hermit": {
+      "name": "Old Hermit",
+      "description": "A weathered old man with kind eyes and a long gray beard. He seems to know much about this forest.",
+      "location": "clearing",
+      "dialogues": [
+        {
+          "text": "Greetings, traveler. Few venture this deep into the forest these days. The tower holds many secrets... and dangers.",
+          "repeat": false
+        },
+        {
+          "text": "I've heard tales of a magical crystal hidden within the tower. They say it grants great power to the worthy.",
+          "repeat": false
+        },
+        {
+          "text": "Be careful in your quest. Not all doors open with ordinary keys, and not all barriers are physical.",
+          "repeat": true
+        }
+      ]
+    }
+  }
+}

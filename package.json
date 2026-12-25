@@ -1,0 +1,16 @@
+{
+  "name": "retro-text-adventure",
+  "version": "1.0.0",
+  "description": "AI-enhanced retro text adventure game engine",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test src/**/*.test.js",
+    "ui": "streamlit run streamlit_app.py"
+  },
+  "keywords": ["text-adventure", "game-engine", "retro", "ai"],
+  "author": "",
+  "license": "MIT"
+}
